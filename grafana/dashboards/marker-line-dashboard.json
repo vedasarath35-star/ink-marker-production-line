@@ -1,0 +1,12 @@
+{
+  "title": "Ink Marker Production Line Dashboard",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {"type":"stat","title":"Machine Running","gridPos":{"x":0,"y":0,"w":6,"h":4},"targets":[{"query":"from(bucket: \"production\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"marker_line\") |> filter(fn: (r) => r._field == \"running\") |> last()"}],"datasource":{"type":"influxdb","uid":"InfluxDB-Marker-Line"}},
+    {"type":"stat","title":"Good Parts","gridPos":{"x":6,"y":0,"w":6,"h":4},"targets":[{"query":"from(bucket: \"production\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"marker_line\") |> filter(fn: (r) => r._field == \"good_parts\") |> last()"}],"datasource":{"type":"influxdb","uid":"InfluxDB-Marker-Line"}},
+    {"type":"stat","title":"Defects","gridPos":{"x":12,"y":0,"w":6,"h":4},"targets":[{"query":"from(bucket: \"production\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"marker_line\") |> filter(fn: (r) => r._field == \"defects\") |> last()"}],"datasource":{"type":"influxdb","uid":"InfluxDB-Marker-Line"}},
+    {"type":"timeseries","title":"Temperature","gridPos":{"x":0,"y":5,"w":18,"h":8},"targets":[{"query":"from(bucket: \"production\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"marker_line\") |> filter(fn: (r) => r._field == \"temperature\")"}],"datasource":{"type":"influxdb","uid":"InfluxDB-Marker-Line"}}
+  ]
+}

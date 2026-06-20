@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Quality Control</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="topbar"><nav><div class="brand">Quality Control</div><div><a href="index.html">Home</a><a href="hmi.html">HMI</a><a href="database-grafana.html">Grafana</a></div></nav></header><main class="page"><h1 class="title">Optional Module: Quality Control</h1><p class="subtitle">Quality control checks if the marker contains all components and whether the process parameters stay within safe limits.</p><section class="grid"><div class="card"><h2>Ink Check</h2><p>Reject marker if the ink container is missing or not detected.</p></div><div class="card"><h2>Tip Check</h2><p>Reject marker if the tip is not pressed correctly into the body.</p></div><div class="card"><h2>Cap Check</h2><p>Reject marker if the cap is missing or fitted loosely.</p></div><div class="card"><h2>Temperature Check</h2><p>Stop machine if temperature goes above the safe limit of 75°C.</p></div></section><section class="panel"><h2>Defect Decision Logic</h2><pre>IF ink_container == missing:
+    mark_product_defective("Missing ink")
+ELSE IF tip_pressure &lt; minimum_pressure:
+    mark_product_defective("Tip alignment failed")
+ELSE IF cap_sensor == false:
+    mark_product_defective("Cap missing")
+ELSE IF temperature &gt; 75:
+    stop_machine("Overheating fault")
+ELSE:
+    product_status = "Good"</pre></section></main></body></html>
